@@ -7,7 +7,7 @@
 header = """
 # Changelog
 
-All notable changes to Balatro Mod Manager.
+All notable changes to BMM++.
 
 """
 # A Tera template to be rendered for each release in the changelog.

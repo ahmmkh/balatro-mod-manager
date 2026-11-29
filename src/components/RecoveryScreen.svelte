@@ -52,7 +52,7 @@
   <div class="panel">
     <h2>Something went wrong</h2>
     <p>
-      Balatro Mod Manager couldn't finish loading. This is usually caused by
+      BMM++ couldn't finish loading. This is usually caused by
       stale cached data from a previous version.
     </p>
     <details>

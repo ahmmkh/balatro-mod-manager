@@ -118,7 +118,7 @@ jobs:
           # Optional: Pass parameters if required by your SignPath Artifact Configuration
           # parameters: |
           #   version: "${{ needs.prepare-release-notes.outputs.app_version }}"
-          #   description: "Balatro Mod Manager Release"
+          #   description: "BMM++ Release"
       - name: List signed artifacts
         run: |
           echo "Signed artifact directory content:"
@@ -127,7 +127,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ needs.prepare-release-notes.outputs.app_version }}
-          name: Balatro Mod Manager v${{ needs.prepare-release-notes.outputs.app_version }} (Alpha Build) Pre-release
+          name: BMM++ v${{ needs.prepare-release-notes.outputs.app_version }} (Alpha Build) Pre-release
           body: ${{ needs.prepare-release-notes.outputs.release_notes }}
           draft: true
           prerelease: true

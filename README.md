@@ -1,14 +1,12 @@
-# [![Balatro Mod Manager](images/title.svg)](#)
+# ![BMM++](images/title.svg)
 
 > [!NOTE]
-> **This is a maintained fork** of [skyline69/balatro-mod-manager](https://github.com/skyline69/balatro-mod-manager),
+> **BMM++ is a maintained fork** of [Skyline’s Balatro Mod Manager](https://github.com/skyline69/balatro-mod-manager),
 > which was discontinued when its servers were shut down. This fork runs its own backend (mod catalog,
 > download counts, reports). See [docs/maintaining.md](docs/maintaining.md). Thanks to the original author and
 > contributors; the code remains GPL-3.0.
 
-The Balatro Mod Manager by _Skyline_.
-
-Balatro Mod Manager is a standalone tool made for [Balatro](https://store.steampowered.com/app/2379780/Balatro/) that makes finding, downloading, and installing mods easy.
+BMM++ is a desktop mod manager for [Balatro](https://store.steampowered.com/app/2379780/Balatro/). Browse the catalog, install mods, and manage your collection.
 
 <p align="center">
     <a href="https://star-history.com/#ahmmkh/balatro-mod-manager&Date">
@@ -24,7 +22,6 @@ Balatro Mod Manager is a standalone tool made for [Balatro](https://store.steamp
 ![GitHub License](https://img.shields.io/github/license/ahmmkh/balatro-mod-manager)
 ![GitHub Tag](https://img.shields.io/github/v/tag/ahmmkh/balatro-mod-manager)
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/ahmmkh/balatro-mod-manager/ci.yml)
-![Website](https://img.shields.io/website?url=https%3A%2F%2Fbalatro-mod-manager.dasguney.com%2F)
 
 ![Rust](https://img.shields.io/badge/rust-%23000000.svg?logo=rust&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?logo=typescript&logoColor=white)
@@ -32,36 +29,36 @@ Balatro Mod Manager is a standalone tool made for [Balatro](https://store.steamp
 ![Tauri](https://img.shields.io/badge/tauri-%2324C8DB.svg?logo=tauri&logoColor=%23FFFFFF)
 ![Svelte](https://img.shields.io/badge/svelte-%23f1413d.svg?logo=svelte&logoColor=white)
 
-# [![Download](images/download.svg)](https://github.com/ahmmkh/balatro-mod-manager/releases/latest)
+## Download
 
-Balatro Mod Manager is available for Windows, macOS, and Linux. The installer is standalone and does not require any external libraries.
+BMM++ runs on Windows, macOS, and Linux.
 
-> Note: The Balatro Mod Manager is **NOT** compatible with the Xbox Gamepass version of Balatro
+> BMM++ does not support the Xbox Game Pass version of Balatro.
 
-[Download the Balatro Mod Manager installer here](https://github.com/ahmmkh/balatro-mod-manager/releases/latest).
+[Find BMM++ installers on the fork’s releases page](https://github.com/ahmmkh/balatro-mod-manager/releases).
 
 Scroll down to find **▸Assets** and download the right version of the installer for your system.
 
-- Windows: `Balatro.Mod.Manager_…_x64-setup.exe` or `Balatro.Mod.Manager_…_x64_en-US.msi`
-- macOS: `Balatro.Mod.Manager_…_universal.dmg`
-- Linux: Flatpak (recommended), AUR, or `Balatro.Mod.Manager_…_amd64.AppImage`
+- Windows: x64 setup `.exe` or `.msi`
+- macOS: universal `.dmg`
+- Linux: Flatpak, `.deb`, or `.AppImage`
 
 ### Installing on macOS
 
 The macOS build is signed ad-hoc (not notarized by Apple), so Gatekeeper blocks the first launch. After installing once, the app opens normally on every subsequent launch.
 
-1. Mount the `.dmg` and drag **Balatro Mod Manager** into `/Applications`.
+1. Mount the `.dmg` and drag **BMM++** into `/Applications`.
 2. Try to open it. macOS will refuse with either *"Apple cannot verify..."* or *"is damaged and can't be opened"*. Close the dialog.
 3. Pick one of the following bypasses:
 
    **Option A — System Settings (macOS 14 and newer, no Terminal):**
    - Open **System Settings → Privacy & Security**.
-   - Scroll to the **Security** section. You should see a line about Balatro Mod Manager being blocked, with an **Open Anyway** button. Click it and confirm.
+   - Scroll to the **Security** section. Find the entry for BMM++, click **Open Anyway**, and confirm.
    - If no button appears (macOS 15+ sometimes hides it for "damaged" bundles), use Option B.
 
    **Option B — Terminal one-liner (works on every macOS version):**
    ```bash
-   xattr -dr com.apple.quarantine "/Applications/Balatro Mod Manager.app"
+   xattr -dr com.apple.quarantine "/Applications/BMM++.app"
    ```
    Then double-click the app normally.
 
@@ -69,22 +66,16 @@ The macOS build is signed ad-hoc (not notarized by Apple), so Gatekeeper blocks 
 
 Why this happens: shipping notarized builds requires an active Apple Developer Program membership ($99/year). The app is ad-hoc signed so it runs on Apple Silicon, but Apple's notarization service is what would silence Gatekeeper. The friction is one-time per install.
 
-### Arch Linux (AUR)
+### Arch Linux
 
-Install using your preferred AUR helper:
-
-```bash
-yay -S balatro-mod-manager-bin
-# or
-paru -S balatro-mod-manager-bin
-```
+Use the fork's Flatpak instructions below. The upstream AUR package is not a BMM++ release.
 
 ### Debian / Ubuntu
 
 Download the `.deb` from the [latest release](https://github.com/ahmmkh/balatro-mod-manager/releases/latest) and install:
 
 ```bash
-sudo apt install ./Balatro.Mod.Manager_*_amd64.deb
+sudo apt install ./BMM*amd64.deb
 ```
 
 ## Flatpak (Steam Deck/Linux)
@@ -114,9 +105,9 @@ sudo apt install ./Balatro.Mod.Manager_*_amd64.deb
   ```
   AppImage/Deb/RPM still land in `target/release/bundle/` during the Flatpak build if you need them.
 
-# [![Build](images/build.svg)](#build-prerequisites)
+## Build
 
-Alternatively, if you would prefer to build Balatro Mod Manager yourself instead of downloading the [prebuilt installer](https://github.com/ahmmkh/balatro-mod-manager/releases/latest), Balatro Mod Manager can be compiled from source using the instructions below.
+To build BMM++ from source, install the prerequisites below.
 
 ## Build Prerequisites
 
@@ -228,8 +219,3 @@ To clean the build files, use the provided taskfile:
    ```
 
 > Font by Daniel Linssen
-
-
-# Code Signing
-
-Balatro Mod Manager releases are code-signed using [SignPath](https://signpath.io) to ensure authenticity and security. This helps verify that the downloaded software hasn't been tampered with and comes from a trusted source.
