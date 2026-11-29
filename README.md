@@ -1,221 +1,42 @@
 # ![BMM++](images/title.svg)
 
-> [!NOTE]
-> **BMM++ is a maintained fork** of [Skyline’s Balatro Mod Manager](https://github.com/skyline69/balatro-mod-manager),
-> which was discontinued when its servers were shut down. This fork runs its own backend (mod catalog,
-> download counts, reports). See [docs/maintaining.md](docs/maintaining.md). Thanks to the original author and
-> contributors; the code remains GPL-3.0.
+BMM++ is a desktop mod manager for [Balatro](https://store.steampowered.com/app/2379780/Balatro/). Browse mods, install them into your game, and manage what’s installed. After your first online visit, you can browse the cached catalog without a connection. Downloading a new mod still needs the network.
 
-BMM++ is a desktop mod manager for [Balatro](https://store.steampowered.com/app/2379780/Balatro/). Browse the catalog, install mods, and manage your collection.
+This is a maintained fork of [Skyline’s Balatro Mod Manager](https://github.com/skyline69/balatro-mod-manager). The original service shut down; BMM++ uses its own [mod index](https://github.com/ahmmkh/balatro-mod-index) and catalog server.
 
-<p align="center">
-    <a href="https://star-history.com/#ahmmkh/balatro-mod-manager&Date">
-        <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ahmmkh/balatro-mod-manager&type=Date&theme=dark" />
-            <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ahmmkh/balatro-mod-manager&type=Date" />
-            <img width="75%" alt="Star History Chart" src="https://api.star-history.com/svg?repos=ahmmkh/balatro-mod-manager&type=Date" />
-        </picture>
-    </a>
-</p>
+## Get BMM++
 
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/ahmmkh/balatro-mod-manager/total)
-![GitHub License](https://img.shields.io/github/license/ahmmkh/balatro-mod-manager)
-![GitHub Tag](https://img.shields.io/github/v/tag/ahmmkh/balatro-mod-manager)
-![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/ahmmkh/balatro-mod-manager/ci.yml)
+**Start at [GitHub Releases](https://github.com/ahmmkh/balatro-mod-manager/releases).** If the page is empty, there is no public BMM++ installer yet; [run from source](#run-from-source) instead. A pre-release is a test build, not a stable release.
 
-![Rust](https://img.shields.io/badge/rust-%23000000.svg?logo=rust&logoColor=white)
-![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?logo=typescript&logoColor=white)
-![Fortran](https://img.shields.io/badge/Fortran-%23734F96.svg?logo=fortran&logoColor=white)
-![Tauri](https://img.shields.io/badge/tauri-%2324C8DB.svg?logo=tauri&logoColor=%23FFFFFF)
-![Svelte](https://img.shields.io/badge/svelte-%23f1413d.svg?logo=svelte&logoColor=white)
+| Platform | What to look for under **Assets** |
+| --- | --- |
+| Windows (x64) | `.exe` setup or `.msi` installer |
+| macOS (Apple Silicon and Intel) | Universal `.dmg`; drag **BMM++** into Applications |
+| Linux (x64) | `.AppImage`, `.deb`, `.rpm`, or `.flatpak` |
 
-## Download
+On macOS, builds signed ad hoc are **not Apple-notarized**. If Gatekeeper blocks first launch, verify that the download came from this fork before using **System Settings → Privacy & Security → Open Anyway**. Don’t disable Gatekeeper system-wide.
 
-BMM++ runs on Windows, macOS, and Linux.
+On Steam Deck or another Flatpak host, install a downloaded bundle with `flatpak install --user ./balatro-mod-manager.flatpak`, then run `flatpak run io.balatro.ModManager`. On Linux, BMM++ expects the Steam version of Balatro. Xbox Game Pass installations are not supported.
 
-> BMM++ does not support the Xbox Game Pass version of Balatro.
+## Run from source
 
-[Find BMM++ installers on the fork’s releases page](https://github.com/ahmmkh/balatro-mod-manager/releases).
+Install [Rust](https://rustup.rs/), [Bun](https://bun.sh/), and the [Tauri 2 prerequisites for your OS](https://v2.tauri.app/start/prerequisites/). From a terminal:
 
-Scroll down to find **▸Assets** and download the right version of the installer for your system.
-
-- Windows: x64 setup `.exe` or `.msi`
-- macOS: universal `.dmg`
-- Linux: Flatpak, `.deb`, or `.AppImage`
-
-### Installing on macOS
-
-The macOS build is signed ad-hoc (not notarized by Apple), so Gatekeeper blocks the first launch. After installing once, the app opens normally on every subsequent launch.
-
-1. Mount the `.dmg` and drag **BMM++** into `/Applications`.
-2. Try to open it. macOS will refuse with either *"Apple cannot verify..."* or *"is damaged and can't be opened"*. Close the dialog.
-3. Pick one of the following bypasses:
-
-   **Option A — System Settings (macOS 14 and newer, no Terminal):**
-   - Open **System Settings → Privacy & Security**.
-   - Scroll to the **Security** section. Find the entry for BMM++, click **Open Anyway**, and confirm.
-   - If no button appears (macOS 15+ sometimes hides it for "damaged" bundles), use Option B.
-
-   **Option B — Terminal one-liner (works on every macOS version):**
-   ```bash
-   xattr -dr com.apple.quarantine "/Applications/BMM++.app"
-   ```
-   Then double-click the app normally.
-
-   **Option C — Older macOS (13 and below):** right-click the app → **Open** → confirm in the dialog.
-
-Why this happens: shipping notarized builds requires an active Apple Developer Program membership ($99/year). The app is ad-hoc signed so it runs on Apple Silicon, but Apple's notarization service is what would silence Gatekeeper. The friction is one-time per install.
-
-### Arch Linux
-
-Use the fork's Flatpak instructions below. The upstream AUR package is not a BMM++ release.
-
-### Debian / Ubuntu
-
-Download the `.deb` from the [latest release](https://github.com/ahmmkh/balatro-mod-manager/releases/latest) and install:
-
-```bash
-sudo apt install ./BMM*amd64.deb
+```sh
+git clone https://github.com/ahmmkh/balatro-mod-manager.git
+cd balatro-mod-manager
+bun install
+bun run tauri dev
 ```
 
-## Flatpak (Steam Deck/Linux)
+Use `bun run tauri build` to build a native bundle for your machine. `bun run dev` starts only the web UI; mod installation and game detection need the desktop app.
 
-> You need [flatpak-builder](https://docs.flatpak.org/en/latest/flatpak-builder.html) for this.
+## Follow releases
 
-- Run from a local checkout:
-  ```bash
-  git clone https://github.com/ahmmkh/balatro-mod-manager.git
-  cd balatro-mod-manager
-  ```
-- Install runtimes once (GNOME 50 + toolchain extensions):
-  ```bash
-  flatpak install org.gnome.Platform//50 org.gnome.Sdk//50 \
-    org.freedesktop.Sdk.Extension.node20//25.08 \
-    org.freedesktop.Sdk.Extension.rust-stable//25.08
-  ```
-- Build + bundle from this repo:
-  ```bash
-  flatpak-builder --force-clean --repo=repo build-dir packaging/flatpak/io.balatro.ModManager.json
-  flatpak build-bundle repo balatro-mod-manager.flatpak io.balatro.ModManager master
-  ```
-- Install/run (on the Deck or any Flatpak host):
-  ```bash
-  flatpak install --user balatro-mod-manager.flatpak
-  flatpak run io.balatro.ModManager
-  ```
-  AppImage/Deb/RPM still land in `target/release/bundle/` during the Flatpak build if you need them.
+- **Get notified when a version ships:** on the [GitHub repository](https://github.com/ahmmkh/balatro-mod-manager), choose **Watch → Custom → Releases**. For a feed reader, use [releases.atom](https://github.com/ahmmkh/balatro-mod-manager/releases.atom).
+- **Check the downloads:** [Release health](https://github.com/ahmmkh/balatro-mod-manager/actions/workflows/release-health.yml) checks public installer assets on publication and daily. Open a run’s summary to see which downloads were checked. This checks availability, not whether an installer runs.
+- **Diagnose a missing release:** check the [build and packaged smoke tests](https://github.com/ahmmkh/balatro-mod-manager/actions/workflows/build.yml), then the [draft release workflow](https://github.com/ahmmkh/balatro-mod-manager/actions/workflows/release.yml). A successful draft is not public until a maintainer publishes it. The [manual release checklist](docs/release-checklist.md) covers installation and in-game behavior.
 
-## Build
+## Credits and license
 
-To build BMM++ from source, install the prerequisites below.
-
-## Build Prerequisites
-
-- [Rust](https://www.rust-lang.org/tools/install) (for the backend)
-- [Bun](https://bun.sh/) (for the frontend)
-- [Tauri CLI](https://tauri.app/v1/guides/getting-started/prerequisites#installing-the-tauri-cli)
-- [Task](https://taskfile.dev/) (for running task commands)
-  - **Arch Linux**: `sudo pacman -S go-task` (package is named `go-task` to avoid conflicts)
-  - **Fedora**: `sudo dnf install go-task`
-  - **Ubuntu/Debian**: Install via the [official script](https://taskfile.dev/installation/#install-script) or Snap: `sudo snap install task --classic`
-  - **macOS**: `brew install go-task`
-  - **Windows**: `choco install go-task` or `winget install Task.Task`
-
-## Automatic Installation
-
-### For Windows
-
-open Powershell & run this command:
-
-```powershell
-iwr https://raw.githubusercontent.com/ahmmkh/balatro-mod-manager/main/scripts/install.ps1 -useb | iex
-```
-
-### For macOS
-
-run this command:
-
-```bash
-curl -sL https://raw.githubusercontent.com/ahmmkh/balatro-mod-manager/main/scripts/install.sh | bash
-```
-
-### For Linux (Flatpak)
-
-From a local checkout (respects your current branch/changes):
-
-```bash
-./scripts/linux-install.sh
-```
-
-If you want to install from the latest GitHub main without cloning manually, pass `--clone`:
-
-```bash
-curl -sL https://raw.githubusercontent.com/ahmmkh/balatro-mod-manager/main/scripts/linux-install.sh | bash -s -- --clone
-```
-
-The script now prefers the latest GitHub Release Flatpak if available, and falls back to a local build if not.
-
-Launch after install:
-
-```bash
-flatpak run io.balatro.ModManager
-```
-
-Linux builds use Flatpak, so you’ll need `flatpak` and `flatpak-builder` installed.
-On Linux the manager currently supports the Steam version of Balatro only.
-
-## Manual Installation
-
-1. Clone the repository & install bun's dependencies:
-   ```sh
-   git clone https://github.com/ahmmkh/balatro-mod-manager.git
-   cd balatro-mod-manager && bun install --allow-scripts
-   ```
-2. Run the task based on your OS
-   - For Windows:
-     ```sh
-     task release-windows
-     ```
-   - For macOS:
-     ```sh
-     task release-macos
-     ```
-   - For Linux:
-     ```sh
-     task release-linux
-     ```
-
-## Running the Project
-
-### Development Mode
-
-To start the project in development mode, use the provided taskfile:
-
-1. Run the debug target:
-   ```sh
-   task debug
-   ```
-
-> Linux/Wayland: on Wayland sessions the app now prefers X11 (XWayland) to avoid compositor protocol errors. Set `BMM_ALLOW_WAYLAND=1` before running if you want to keep native Wayland.
-
-### Production Mode
-
-To build the project for production:
-
-1. Build the release target (`release-windows` for Windows, `release-macos` for macOS):
-   ```sh
-   task release-windows # or task release-macos
-   ```
-
-The built application will be located in the `src-tauri/target/release` directory and the installer paths will be shown at the end of the build process.
-
-## Cleaning the Build
-
-To clean the build files, use the provided taskfile:
-
-1. Run the clean target:
-   ```sh
-   task clean
-   ```
-
-> Font by Daniel Linssen
+Thanks to Skyline and the original contributors. Font by Daniel Linssen. BMM++ is distributed under the [GNU General Public License v3](LICENSE).

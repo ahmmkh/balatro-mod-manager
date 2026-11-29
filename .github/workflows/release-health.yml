@@ -1,0 +1,39 @@
+name: Release health
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/release-health.yml
+      - .github/scripts/*release_health.py
+  release:
+    types: [published]
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monitor-tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s .github/scripts -p 'test_release_health.py' -v
+
+  installers:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Check public installer downloads
+        env:
+          RELEASE_ID: ${{ github.event.release.id }}
+        run: python3 .github/scripts/release_health.py
