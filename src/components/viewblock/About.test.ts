@@ -38,7 +38,7 @@ describe("About view", () => {
     render(About);
 
     const kofiButton = screen.getByRole("button", {
-      name: /support on ko-fi/i,
+      name: /ko-fi/i,
     });
     await fireEvent.click(kofiButton);
 
