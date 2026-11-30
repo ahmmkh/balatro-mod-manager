@@ -325,7 +325,7 @@
 <div class="main-page">
   <header>
     <div class="header-content">
-      <h1>Balatro Mod Manager</h1>
+      <h1>BMM++</h1>
       <LaunchButton />
     </div>
     <nav>

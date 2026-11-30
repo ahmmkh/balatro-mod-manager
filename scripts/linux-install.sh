@@ -71,7 +71,7 @@ cat << "EOF"
 EOF
 echo -e "${NC}"
 
-echo -e "${GREEN}Balatro Mod Manager Linux Builder & Installer${NC}"
+echo -e "${GREEN}BMM++ Linux Builder & Installer${NC}"
 echo "---------------------------------------------"
 echo "Started at $(date)"
 

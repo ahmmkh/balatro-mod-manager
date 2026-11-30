@@ -46,7 +46,7 @@
       transition:scale={{ duration: 160, start: 0.95, opacity: 1 }}
     >
       <h2>Update Available</h2>
-      <p>A newer version of Balatro Mod Manager is available.</p>
+      <p>A newer version of BMM++ is available.</p>
       <p class="ver">
         Current: <span class="version">v{$updatePopupStore.currentVersion}</span
         >

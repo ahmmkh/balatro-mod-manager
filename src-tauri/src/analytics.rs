@@ -61,7 +61,7 @@ pub async fn send_pageview() {
             "hostname": "balatro-mod-manager",
             "language": "en",
             "url": "/",
-            "title": "Balatro Mod Manager"
+            "title": "BMM++"
         }
     });
 

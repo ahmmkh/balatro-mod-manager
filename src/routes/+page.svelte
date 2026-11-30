@@ -99,7 +99,7 @@
   </div>
 {:else}
   <div class="app" transition:fade={{ duration: 300 }}>
-    <h1>Welcome to Balatro Mod Manager</h1>
+    <h1>Welcome to BMM++</h1>
     <BalatroPicker />
     <ReportIssue />
     {#if appVersion}<div class="version-text">v0.4.1</div>{/if}

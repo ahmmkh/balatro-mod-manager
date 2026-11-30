@@ -23,15 +23,13 @@
 <div class="container default-scrollbar">
   <div class="about-container">
     <div class="content">
-      <h2>About Balatro Mod Manager</h2>
+      <h2>About BMM++</h2>
 
       <div>
-        <h3>What is BMM?</h3>
+        <h3>What is BMM++?</h3>
         <p>
-          Balatro Mod Manager (BMM) is a tool designed to help you manage and
-          install mods for the game Balatro. It provides an easy-to-use
-          interface for mod management while maintaining the game's unique
-          aesthetic.
+          BMM++ is a maintained fork of Balatro Mod Manager. Use it to browse
+          the mod catalog, install mods, and manage your Balatro setup.
         </p>
       </div>
 
@@ -40,7 +38,6 @@
         <ul>
           <li>Easy mod installation and management</li>
           <li>Automatic game path detection</li>
-          <li>Mod compatibility checking</li>
           <li>Clean, pixel-perfect interface</li>
         </ul>
       </div>
@@ -69,7 +66,7 @@
             {/if}
           </div>
           <Coffee size={20} />
-          <span>Support on Ko-fi</span>
+          <span>Support Skyline on Ko-fi</span>
         </button>
       </div>
 
@@ -80,7 +77,7 @@
       <div class="profile">
         <img src="/images/pb.jpg" alt="" />
       </div>
-      <span class="profile-title">Efe/Skyline - The Creator of BMM</span>
+      <span class="profile-title">Efe/Skyline · Original Balatro Mod Manager creator</span>
     </div>
   </div>
 </div>

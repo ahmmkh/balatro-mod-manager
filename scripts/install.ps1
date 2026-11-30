@@ -61,7 +61,7 @@ Write-Host @"
 /_____/_/  /_/_/  /_/           /___/_/ /_/____/\__/\__,_/_/_/
 "@ -ForegroundColor $CYAN
 
-Write-Host "Balatro Mod Manager Builder" -ForegroundColor $GREEN
+Write-Host "BMM++ Builder" -ForegroundColor $GREEN
 Write-Host "----------------------------------------"
 Write-Host "Build started at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
 Write-Host "Build log: $LOG_PATH" -ForegroundColor $YELLOW

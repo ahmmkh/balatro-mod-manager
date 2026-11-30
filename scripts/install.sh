@@ -19,7 +19,7 @@ cat << "EOF"
 EOF
 echo -e "${NC}"
 
-echo -e "${GREEN}Balatro Mod Manager Builder${NC}"
+echo -e "${GREEN}BMM++ Builder${NC}"
 echo "----------------------------------------"
 echo "Build started at $(date)"
 

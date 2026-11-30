@@ -1,6 +1,6 @@
 //! Discord Rich Presence integration.
 //!
-//! This module provides Discord Rich Presence support for the Balatro Mod Manager,
+//! This module provides Discord Rich Presence support for the BMM++,
 //! showing the user's activity status in Discord while using the application.
 //!
 //! # Usage
@@ -108,11 +108,11 @@ impl DiscordRpcManager {
                     // log::debug!("Updating Discord activity");
                     let activity = activity::Activity::new()
                         .state("Managing Balatro mods")
-                        .details("Using Balatro Mod Manager")
+                        .details("Using BMM++")
                         .assets(
                             activity::Assets::new()
                                 .large_image("bmm-icon")
-                                .large_text("Balatro Mod Manager"),
+                                .large_text("BMM++"),
                         );
 
                     // Try to update the activity

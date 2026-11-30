@@ -94,7 +94,7 @@ jobs:
         run: |
           RUN=""
           case "$PLATFORM" in
-            macos-latest) BIN="target/universal-apple-darwin/release/bundle/macos/Balatro Mod Manager.app/Contents/MacOS/BMM" ;;
+            macos-latest) BIN="target/universal-apple-darwin/release/bundle/macos/BMM++.app/Contents/MacOS/BMM" ;;
             ubuntu-22.04) BIN="target/release/BMM"; RUN="xvfb-run -a" ;;
             windows-latest) BIN="target/release/BMM.exe" ;;
           esac
@@ -116,9 +116,9 @@ jobs:
         with:
           name: macos-app
           path: |
-            target/universal-apple-darwin/release/bundle/macos/Balatro Mod Manager.app/**
+            target/universal-apple-darwin/release/bundle/macos/BMM++.app/**
             target/universal-apple-darwin/release/bundle/dmg/*.dmg
-            src-tauri/target/universal-apple-darwin/release/bundle/macos/Balatro Mod Manager.app/**
+            src-tauri/target/universal-apple-darwin/release/bundle/macos/BMM++.app/**
             src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
           retention-days: 1
       - name: Upload Windows artifacts
