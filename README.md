@@ -37,6 +37,8 @@ Use `bun run tauri build` to build a native bundle for your machine. `bun run de
 - **Check the downloads:** [Release health](https://github.com/ahmmkh/balatro-mod-manager/actions/workflows/release-health.yml) checks public installer assets on publication and daily. Open a run’s summary to see which downloads were checked. This checks availability, not whether an installer runs.
 - **Diagnose a missing release:** check the [build and packaged smoke tests](https://github.com/ahmmkh/balatro-mod-manager/actions/workflows/build.yml), then the [draft release workflow](https://github.com/ahmmkh/balatro-mod-manager/actions/workflows/release.yml). A successful draft is not public until a maintainer publishes it. The [manual release checklist](docs/release-checklist.md) covers installation and in-game behavior.
 
+To retry draft creation manually, open the draft release workflow and enter the **run ID** from the successful installer build’s URL (`…/actions/runs/<id>`). Use a build from `main` or `release` while its artifacts are still available (one-day retention). The workflow reads the version and notes from that build’s commit and targets the same commit for the release tag. If that version’s tag already points elsewhere, bump the version and rebuild rather than moving the tag.
+
 ## Credits and license
 
 Thanks to Skyline and the original contributors. Font by Daniel Linssen. BMM++ is distributed under the [GNU General Public License v3](LICENSE).
